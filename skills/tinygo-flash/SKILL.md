@@ -2,7 +2,7 @@
 name: tinygo-flash
 description: Flash a TinyGo program to a board, read its serial output, and fix serial port access problems. Use when the user wants to run a program on real hardware or when flashing or the monitor fails.
 license: BSD-3-Clause
-compatibility: The scripts need bash. capture-serial.sh runs on Linux and macOS. doctor-serial.sh runs on Linux only.
+compatibility: The scripts need bash and run on Linux and macOS.
 ---
 
 # Flash a board
@@ -66,8 +66,19 @@ Run the doctor script. It only reads and reports.
 scripts/doctor-serial.sh
 ```
 
-It reports what to change. Do not change groups, udev rules, or other system settings yourself. Show the user the commands and let them run them.
+It reports missing ports, ports you cannot open, programs that hold a port open, and services that take ports on Linux. Do not change groups, udev rules, or other system settings yourself. Show the user the commands and let them run them.
+
+"No device found" or a write that fails partway is almost always a USB problem, like a cable that only charges, a hub, or the board dropping off the bus. Ask the user to replug the board or try another cable, then flash again. Do not change the program or the driver because of these errors.
 
 ## Boards with a bootloader
 
 Some boards, like the Raspberry Pi Pico, need to be put in bootloader mode first. The `tinygo-boards` reference for the board has the steps.
+
+`tinygo flash` already resets boards that use a 1200 baud touch. If the board does not show up after that, do the touch yourself and wait a few seconds for its drive or a new port.
+
+```sh
+stty -f <port> 1200   # macOS
+stty -F <port> 1200   # Linux
+```
+
+The port name can change after a reset. Run `tinygo ports` again.
