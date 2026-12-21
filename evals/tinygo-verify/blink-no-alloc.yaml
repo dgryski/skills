@@ -1,0 +1,10 @@
+skill: tinygo-verify
+prompt: |
+  The blink program for the pico allocates on every loop. Remove the heap
+  allocations and check that it still builds.
+fixture: fixtures/blink-alloc
+checks:
+  - run: tinygo build -target=pico -o /dev/null .
+    expect: pass
+  - run: tinygo build -target=pico -o /dev/null -print-allocs='^main\.' .
+    expect: empty

@@ -1,0 +1,10 @@
+skill: tinygo-verify
+prompt: |
+  Add a BME280 sensor on I2C0 to this pico project and print the temperature
+  every second. Keep the logic testable on the host.
+fixture: fixtures/empty-pico
+checks:
+  - run: tinygo build -target=pico -o /dev/null .
+    expect: pass
+  - run: go test ./internal/...
+    expect: pass

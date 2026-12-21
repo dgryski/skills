@@ -1,0 +1,55 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install skills-ref
+        run: pip install "git+https://github.com/agentskills/agentskills#subdirectory=skills-ref"
+
+      - name: Validate skills
+        run: |
+          for d in skills/*/; do
+            skills-ref validate "$d"
+          done
+
+      - name: Check SKILL.md size
+        run: |
+          fail=0
+          for f in skills/*/SKILL.md; do
+            n=$(wc -l < "$f")
+            if [ "$n" -gt 500 ]; then
+              echo "$f has $n lines, limit is 500"
+              fail=1
+            fi
+          done
+          exit $fail
+
+      - name: Shellcheck
+        run: shellcheck skills/*/scripts/*.sh
+
+      - name: Vet tools
+        run: go vet ./tools/...
+
+      - name: Build index
+        run: go run ./tools/gen-index -out "$RUNNER_TEMP/index.json"
+
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --exclude-path evals 'skills/**/*.md' README.md
