@@ -32,14 +32,11 @@ tinygo flash -target=<target> -port=<port> .
 scripts/capture-serial.sh -t 60 -e '^done$' <port>
 ```
 
-The script waits for the port to come back after the board resets, and stops at the first line that matches `-e`. It exits 1 on timeout. Use `-b <baud>` if the program does not use 115200.
+The script waits for the port to come back after the board resets, and stops at the first line that matches `-e`. It exits 1 on timeout, and 3 if it cannot read the port. Use `-b <baud>` if the program does not use 115200.
 
 ## Programs whose output a script reads
 
-The port comes back at an unknown time after flashing, so output printed right after startup can be lost. Do not sleep and then print once. Do one of these instead.
-
-- Wait for a byte from serial before starting.
-- Loop forever and print `start`, the results, then `end`. Capture one complete block.
+The port comes back at an unknown time after flashing, so output printed right after startup can be lost. Do not sleep and then print once. Instead loop forever and print `start`, the results, then `end`, and capture one complete block.
 
 ```go
 for {

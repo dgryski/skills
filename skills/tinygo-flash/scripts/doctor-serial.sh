@@ -43,7 +43,11 @@ for p in $ports; do
 		echo "  $p ok (group $group)"
 	else
 		echo "  $p not accessible (group $group)"
-		echo "  fix: sudo usermod -aG $group $USER   then log out and back in"
+		if [ "$os" = Linux ]; then
+			echo "  fix: sudo usermod -aG $group $USER   then log out and back in"
+		else
+			echo "  fix: sudo dseditgroup -o edit -a $USER -t user $group   then log out and back in"
+		fi
 		problems=1
 	fi
 	for pid in $(users_of "$p"); do
@@ -53,7 +57,7 @@ for p in $ports; do
 done
 
 if [ "$os" = Linux ] && systemctl is-active --quiet ModemManager 2>/dev/null; then
-	echo "ModemManager is running. It can open new ttyACM ports and break flashing."
+	echo "warning: ModemManager is running. It can open new ttyACM ports and break flashing."
 	echo "  fix: sudo systemctl disable --now ModemManager"
 fi
 
