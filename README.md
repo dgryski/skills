@@ -15,6 +15,7 @@ Agent skills that help coding agents write, build, test, and flash [TinyGo](http
 | `tinygo-boards` | Look up pins, peripherals, and the flash method for a board |
 | `tinygo-wasm` | Build for the browser or WASI |
 | `tinygo-cli` | Build small native command line programs |
+| `tinygo-debug` | Debug with lldb or gdb on Linux, macOS, WebAssembly, or QEMU |
 
 ## Install
 

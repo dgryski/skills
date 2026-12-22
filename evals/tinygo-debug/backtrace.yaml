@@ -1,0 +1,12 @@
+skill: tinygo-debug
+prompt: |
+  Stop this program in the debugger on the line in scale that adds to total.
+  Save the backtrace and the local variables there to debug.txt.
+fixture: fixtures/scale
+checks:
+  - run: grep -q 'main.scale' debug.txt && grep -q 'main.main' debug.txt
+    expect: pass
+  - run: grep -Eq 'frame #0|^#0 ' debug.txt && grep -q 'main.go:13' debug.txt
+    expect: pass
+  - run: grep -q '"two"' debug.txt
+    expect: pass

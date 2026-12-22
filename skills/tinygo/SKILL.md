@@ -30,6 +30,7 @@ TinyGo is a Go compiler for small places. It is not the standard Go toolchain. C
 | Pins, LED, I2C, SPI, UART for a board | `tinygo-boards` |
 | Browser or WASI | `tinygo-wasm` |
 | Native command line program | `tinygo-cli` |
+| Breakpoints, backtraces, variable values | `tinygo-debug` |
 
 ## Where to look things up
 
